@@ -29,12 +29,28 @@ export function SignIn({ onSignedIn }: { onSignedIn: (user: SessionUser) => void
         </form>
         {import.meta.env.DEV && (
           <div className="mt-5 border-t border-line pt-4">
-            <p className="text-sm font-semibold">Local demo accounts</p>
-            <p className="text-sm text-muted">Password for all: <code>Demo@12345</code>. Select one to fill the form.</p>
-            <div className="mt-2 grid gap-2 sm:grid-cols-2">
-              {DEMO.map(([label, value]) => <button key={value} type="button" className="btn-secondary" onClick={() => { setEmail(value!); setPassword('Demo@12345'); }}>{label}</button>)}
-            </div>
-          </div>
+            <div className="mt-5 border-t border-line pt-4">
+  <p className="text-sm font-semibold">Demo accounts</p>
+  <p className="text-sm text-muted">
+    Password for all: <code>Demo@12345</code>. Select one to fill the form.
+  </p>
+
+  <div className="mt-2 grid gap-2 sm:grid-cols-2">
+    {DEMO.map(([label, value]) => (
+      <button
+        key={value}
+        type="button"
+        className="btn-secondary"
+        onClick={() => {
+          setEmail(value!);
+          setPassword('Demo@12345');
+        }}
+      >
+        {label}
+      </button>
+    ))}
+  </div>
+</div>
         )}
       </section>
     </main>
